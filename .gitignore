@@ -1,0 +1,11 @@
+# CMake build directories
+/out/
+
+# IDE settings
+/.vs/
+/.vscode/
+.idea/
+
+# OS specific
+.DS_Store
+Thumbs.db

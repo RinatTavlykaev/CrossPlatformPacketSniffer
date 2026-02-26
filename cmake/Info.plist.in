@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" 
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Application bundle identifier -->
+    <key>CFBundleIdentifier</key>
+    <string>com.example.packetsniffer</string>
+
+    <!-- Application display name -->
+    <key>CFBundleName</key>
+    <string>PacketSniffer</string>
+
+    <!-- Executable name (CMake will replace @EXECUTABLE_NAME@) -->
+    <key>CFBundleExecutable</key>
+    <string>@EXECUTABLE_NAME@</string>
+
+    <!-- Application version -->
+    <key>CFBundleShortVersionString</key>
+    <string>1.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+
+    <!-- Minimum iOS version -->
+    <key>MinimumOSVersion</key>
+    <string>12.0</string>
+</dict>
+</plist>

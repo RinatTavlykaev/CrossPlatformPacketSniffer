@@ -1,0 +1,186 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+
+  "configurePresets": [
+    {
+      "name": "base-debug",
+      "hidden": true,
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_INSTALL_PREFIX": "${sourceDir}/out/install/${presetName}"
+      }
+    },
+    {
+      "name": "base-release",
+      "hidden": true,
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_INSTALL_PREFIX": "${sourceDir}/out/install/${presetName}"
+      }
+    },
+
+    {
+      "name": "base-vs2017",
+      "hidden": true,
+      "generator": "Visual Studio 15 2017",
+      "architecture": "x64"
+    },
+    {
+      "name": "base-vs2019",
+      "hidden": true,
+      "generator": "Visual Studio 16 2019",
+      "architecture": "x64"
+    },
+    {
+      "name": "base-vs2022",
+      "hidden": true,
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64"
+    },
+    {
+      "name": "base-linux-gcc",
+      "hidden": true,
+      "generator": "Unix Makefiles",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_CXX_COMPILER": "g++"
+      }
+    },
+    {
+      "name": "base-linux-clang",
+      "hidden": true,
+      "generator": "Unix Makefiles",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang++"
+      }
+    },
+    {
+      "name": "base-macos-xcode",
+      "hidden": true,
+      "generator": "Xcode",
+      "cacheVariables": {
+        "CMAKE_OSX_ARCHITECTURES": "x86_64;arm64"
+      }
+    },
+    {
+      "name": "base-macos-clang",
+      "hidden": true,
+      "generator": "Unix Makefiles",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_OSX_ARCHITECTURES": "x86_64;arm64"
+      }
+    },
+    {
+      "name": "base-android",
+      "hidden": true,
+      "generator": "Ninja",
+      "toolchainFile": "${env:ANDROID_NDK_HOME}/build/cmake/android.toolchain.cmake",
+      "cacheVariables": {
+        "ANDROID_ABI": "arm64-v8a",
+        "ANDROID_PLATFORM": "android-23",
+        "ANDROID_NDK": "${env:ANDROID_NDK_HOME}"
+      }
+    },
+    {
+      "name": "base-ios",
+      "hidden": true,
+      "generator": "Xcode",
+      "cacheVariables": {
+        "CMAKE_SYSTEM_NAME": "iOS",
+        "CMAKE_OSX_ARCHITECTURES": "arm64"
+      }
+    },
+    {
+      "name": "base-mingw",
+      "hidden": true,
+      "generator": "MinGW Makefiles",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_CXX_COMPILER": "g++"
+      }
+    },
+    {
+      "name": "base-emscripten",
+      "hidden": true,
+      "generator": "Ninja",
+      "toolchainFile": "${env:EMSCRIPTEN}/cmake/Modules/Platform/Emscripten.cmake",
+      "cacheVariables": {
+        "CMAKE_SYSTEM_NAME": "Emscripten"
+      }
+    },
+
+    { "name": "vs2017-debug",   "inherits": [ "base-vs2017", "base-debug" ] },
+    { "name": "vs2017-release", "inherits": [ "base-vs2017", "base-release" ] },
+
+    { "name": "vs2019-debug",   "inherits": [ "base-vs2019", "base-debug" ] },
+    { "name": "vs2019-release", "inherits": [ "base-vs2019", "base-release" ] },
+
+    { "name": "vs2022-debug",   "inherits": [ "base-vs2022", "base-debug" ] },
+    { "name": "vs2022-release", "inherits": [ "base-vs2022", "base-release" ] },
+
+    { "name": "linux-gcc-debug",   "inherits": [ "base-linux-gcc", "base-debug" ] },
+    { "name": "linux-gcc-release", "inherits": [ "base-linux-gcc", "base-release" ] },
+
+    { "name": "linux-clang-debug",   "inherits": [ "base-linux-clang", "base-debug" ] },
+    { "name": "linux-clang-release", "inherits": [ "base-linux-clang", "base-release" ] },
+
+    { "name": "macos-xcode-debug",   "inherits": [ "base-macos-xcode", "base-debug" ] },
+    { "name": "macos-xcode-release", "inherits": [ "base-macos-xcode", "base-release" ] },
+
+    { "name": "macos-clang-debug",   "inherits": [ "base-macos-clang", "base-debug" ] },
+    { "name": "macos-clang-release", "inherits": [ "base-macos-clang", "base-release" ] },
+
+    { "name": "android-debug",   "inherits": [ "base-android", "base-debug" ] },
+    { "name": "android-release", "inherits": [ "base-android", "base-release" ] },
+
+    { "name": "ios-debug",   "inherits": [ "base-ios", "base-debug" ] },
+    { "name": "ios-release", "inherits": [ "base-ios", "base-release" ] },
+
+    { "name": "mingw-debug",   "inherits": [ "base-mingw", "base-debug" ] },
+    { "name": "mingw-release", "inherits": [ "base-mingw", "base-release" ] },
+
+    { "name": "emscripten-debug",   "inherits": [ "base-emscripten", "base-debug" ] },
+    { "name": "emscripten-release", "inherits": [ "base-emscripten", "base-release" ] }
+  ],
+
+  "buildPresets": [
+    { "name": "build-vs2017-debug", "configurePreset": "vs2017-debug" },
+    { "name": "build-vs2017-release", "configurePreset": "vs2017-release" },
+    { "name": "build-vs2019-debug", "configurePreset": "vs2019-debug" },
+    { "name": "build-vs2019-release", "configurePreset": "vs2019-release" },
+    { "name": "build-vs2022-debug", "configurePreset": "vs2022-debug" },
+    { "name": "build-vs2022-release", "configurePreset": "vs2022-release" },
+    { "name": "build-linux-gcc-debug", "configurePreset": "linux-gcc-debug" },
+    { "name": "build-linux-gcc-release", "configurePreset": "linux-gcc-release" },
+    { "name": "build-linux-clang-debug", "configurePreset": "linux-clang-debug" },
+    { "name": "build-linux-clang-release", "configurePreset": "linux-clang-release" },
+    { "name": "build-macos-xcode-debug", "configurePreset": "macos-xcode-debug" },
+    { "name": "build-macos-xcode-release", "configurePreset": "macos-xcode-release" },
+    { "name": "build-macos-clang-debug", "configurePreset": "macos-clang-debug" },
+    { "name": "build-macos-clang-release", "configurePreset": "macos-clang-release" },
+    { "name": "build-android-debug", "configurePreset": "android-debug" },
+    { "name": "build-android-release", "configurePreset": "android-release" },
+    { "name": "build-ios-debug", "configurePreset": "ios-debug" },
+    { "name": "build-ios-release", "configurePreset": "ios-release" },
+    { "name": "build-mingw-debug", "configurePreset": "mingw-debug" },
+    { "name": "build-mingw-release", "configurePreset": "mingw-release" },
+    { "name": "build-emscripten-debug", "configurePreset": "emscripten-debug" },
+    { "name": "build-emscripten-release", "configurePreset": "emscripten-release" }
+  ],
+
+  "testPresets": [
+    { "name": "test-default", "configurePreset": "vs2019-debug", "output": { "outputOnFailure": true } }
+  ]
+}

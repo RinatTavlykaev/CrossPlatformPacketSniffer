@@ -1,0 +1,134 @@
+{
+  "configurations": [
+    {
+      "name": "x64-Debug-VS2017",
+      "generator": "Visual Studio 15 2017",
+      "configurationType": "Debug",
+      "buildRoot": "${projectDir}\\out\\build\\vs2017-debug",
+      "installRoot": "${projectDir}\\out\\install\\vs2017-debug",
+      "cmakeCommandArgs": "",
+      "buildCommandArgs": "",
+      "ctestCommandArgs": ""
+    },
+    {
+      "name": "x64-Release-VS2017",
+      "generator": "Visual Studio 15 2017",
+      "configurationType": "Release",
+      "buildRoot": "${projectDir}\\out\\build\\vs2017-release",
+      "installRoot": "${projectDir}\\out\\install\\vs2017-release",
+      "cmakeCommandArgs": "",
+      "buildCommandArgs": "",
+      "ctestCommandArgs": ""
+    },
+    {
+      "name": "Linux-GCC-Debug",
+      "generator": "Unix Makefiles",
+      "configurationType": "Debug",
+      "buildRoot": "${projectDir}/out/build/linux-gcc-debug",
+      "installRoot": "${projectDir}/out/install/linux-gcc-debug",
+      "cmakeCommandArgs": "-DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++",
+      "buildCommandArgs": "",
+      "ctestCommandArgs": ""
+    },
+    {
+      "name": "Linux-GCC-Release",
+      "generator": "Unix Makefiles",
+      "configurationType": "Release",
+      "buildRoot": "${projectDir}/out/build/linux-gcc-release",
+      "installRoot": "${projectDir}/out/install/linux-gcc-release",
+      "cmakeCommandArgs": "-DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++",
+      "buildCommandArgs": "",
+      "ctestCommandArgs": ""
+    },
+    {
+      "name": "Linux-Clang-Debug",
+      "generator": "Unix Makefiles",
+      "configurationType": "Debug",
+      "buildRoot": "${projectDir}/out/build/linux-clang-debug",
+      "installRoot": "${projectDir}/out/install/linux-clang-debug",
+      "cmakeCommandArgs": "-DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++",
+      "buildCommandArgs": "",
+      "ctestCommandArgs": ""
+    },
+    {
+      "name": "Linux-Clang-Release",
+      "generator": "Unix Makefiles",
+      "configurationType": "Release",
+      "buildRoot": "${projectDir}/out/build/linux-clang-release",
+      "installRoot": "${projectDir}/out/install/linux-clang-release",
+      "cmakeCommandArgs": "-DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++",
+      "buildCommandArgs": "",
+      "ctestCommandArgs": ""
+    },
+    {
+      "name": "Android-Debug",
+      "generator": "Ninja",
+      "configurationType": "Debug",
+      "buildRoot": "${projectDir}/out/build/android-debug",
+      "installRoot": "${projectDir}/out/install/android-debug",
+      "cmakeCommandArgs": "-DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-23 -DANDROID_NDK=${env:ANDROID_NDK_HOME} -DCMAKE_TOOLCHAIN_FILE=${env:ANDROID_NDK_HOME}/build/cmake/android.toolchain.cmake",
+      "buildCommandArgs": "",
+      "ctestCommandArgs": ""
+    },
+    {
+      "name": "Android-Release",
+      "generator": "Ninja",
+      "configurationType": "Release",
+      "buildRoot": "${projectDir}/out/build/android-release",
+      "installRoot": "${projectDir}/out/install/android-release",
+      "cmakeCommandArgs": "-DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-23 -DANDROID_NDK=${env:ANDROID_NDK_HOME} -DCMAKE_TOOLCHAIN_FILE=${env:ANDROID_NDK_HOME}/build/cmake/android.toolchain.cmake",
+      "buildCommandArgs": "",
+      "ctestCommandArgs": ""
+    },
+    {
+      "name": "iOS-Debug",
+      "generator": "Xcode",
+      "configurationType": "Debug",
+      "buildRoot": "${projectDir}/out/build/ios-debug",
+      "installRoot": "${projectDir}/out/install/ios-debug",
+      "cmakeCommandArgs": "-DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_ARCHITECTURES=arm64",
+      "buildCommandArgs": "",
+      "ctestCommandArgs": ""
+    },
+    {
+      "name": "iOS-Release",
+      "generator": "Xcode",
+      "configurationType": "Release",
+      "buildRoot": "${projectDir}/out/build/ios-release",
+      "installRoot": "${projectDir}/out/install/ios-release",
+      "cmakeCommandArgs": "-DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_ARCHITECTURES=arm64",
+      "buildCommandArgs": "",
+      "ctestCommandArgs": ""
+    },
+    {
+      "name": "MinGW-Debug",
+      "generator": "MinGW Makefiles",
+      "configurationType": "Debug",
+      "buildRoot": "${projectDir}/out/build/mingw-debug",
+      "installRoot": "${projectDir}/out/install/mingw-debug",
+      "cmakeCommandArgs": "-DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++",
+      "buildCommandArgs": "",
+      "ctestCommandArgs": ""
+    },
+    {
+      "name": "MinGW-Release",
+      "generator": "MinGW Makefiles",
+      "configurationType": "Release",
+      "buildRoot": "${projectDir}/out/build/mingw-release",
+      "installRoot": "${projectDir}/out/install/mingw-release",
+      "cmakeCommandArgs": "-DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++",
+      "buildCommandArgs": "",
+      "ctestCommandArgs": ""
+    },
+    {
+      "name": "Emscripten-Experimental",
+      "generator": "Ninja",
+      "configurationType": "Debug",
+      "buildRoot": "${projectDir}/out/build/emscripten-debug",
+      "installRoot": "${projectDir}/out/install/emscripten-debug",
+      "cmakeCommandArgs": "-DCMAKE_SYSTEM_NAME=Emscripten -DCMAKE_TOOLCHAIN_FILE=${env:EMSCRIPTEN}/cmake/Modules/Platform/Emscripten.cmake",
+      "buildCommandArgs": "",
+      "ctestCommandArgs": ""
+    }
+  ]
+}
